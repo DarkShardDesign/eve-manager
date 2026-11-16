@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0c121c;
+  --foreground: #d5deea;
 }
 
 @theme inline {
@@ -12,15 +12,38 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+.btn {
+  border: 1px solid #2a3a51;
+  background: #1a2536;
+  color: #d5deea;
+  border-radius: 0.375rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+}
+.btn:hover:not(:disabled) {
+  border-color: #f0c75e;
+}
+.btn:disabled {
+  opacity: 0.5;
+}
+
+.btn-accent {
+  border: 1px solid #8a7028;
+  background: #3a2e12;
+  color: #f0c75e;
+  border-radius: 0.375rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+}
+.btn-accent:hover:not(:disabled) {
+  background: #4a3c18;
+}
+.btn-accent:disabled {
+  opacity: 0.5;
 }

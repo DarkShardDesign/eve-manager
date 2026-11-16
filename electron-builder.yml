@@ -1,0 +1,32 @@
+appId: com.darksharddesign.eve-manager
+productName: Eve Manager
+directories:
+  output: dist
+files:
+  - electron/main.cjs
+  - package.json
+  - "!**/node_modules/**"
+afterPack: scripts/after-pack.cjs
+linux:
+  target:
+    - AppImage
+    - deb
+  category: Utility
+  maintainer: sean@localhost
+  desktop:
+    Name: Eve Manager
+    Comment: EVE Online character manager
+    Categories: Game;Utility;
+    StartupWMClass: Eve Manager
+win:
+  target:
+    - nsis
+    - portable
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+mac:
+  target:
+    - dmg

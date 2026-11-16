@@ -2,11 +2,19 @@
   "name": "eve-manager",
   "version": "0.1.0",
   "private": true,
+  "main": "electron/main.cjs",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "electron": "electron .",
+    "electron:dev": "EVE_MANAGER_MODE=local electron .",
+    "electron:build": "next build && node scripts/prepare-standalone.cjs && electron-builder",
+    "electron:build:linux": "npm run electron:build -- --linux"
+  },
+  "engines": {
+    "node": ">=22"
   },
   "dependencies": {
     "next": "16.3.1",
@@ -15,9 +23,11 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@types/node": "^24.19.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "electron": "^39.8.10",
+    "electron-builder": "^26.18.0",
     "eslint": "^9",
     "eslint-config-next": "16.3.1",
     "tailwindcss": "^4",

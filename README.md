@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Eve Manager
 
-## Getting Started
+Clean, local-first EVE Online character manager for Linux (CachyOS-friendly). Next.js + Electron, modeled after the EveTrader stack but trimmed to SSO, multi-character accounts, and character sheets.
 
-First, run the development server:
+## Features (v0.1)
+
+- **EVE SSO** — broad character/corporation scopes; multiple EVE logins and alts
+- **Character sheet** — wallet, SP, skill queue (including active training), trained skills
+- **Desktop app** — Electron with AppImage/deb builds and optional `.desktop` install script
+
+## Setup
+
+1. Copy `.env.example` → `.env.local` and set `EVE_CLIENT_ID`, `EVE_CLIENT_SECRET`, and `EVE_CALLBACK_URL` (`http://127.0.0.1:3000/api/esi/callback`).
+2. `npm install`
+3. **Web dev:** `npm run dev` → http://127.0.0.1:3000
+4. **Desktop dev:** `npm run electron:dev` (starts Next + Electron window; SSO opens in your browser)
+
+Data lives in `./data` during development, or in Electron `userData/data` when packaged.
+
+## Linux installer
+
+Build:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run electron:build:linux
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Artifacts are under `dist/` (AppImage and `.deb`). The `.deb` installer registers a menu entry; for AppImage or dev:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+chmod +x deploy/install-desktop.sh
+./deploy/install-desktop.sh dist/Eve\ Manager-0.1.0.AppImage
+# or
+./deploy/install-desktop.sh --dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project layout
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `lib/` — ESI, SSO, SQLite store, character sheet
+- `app/api/` — SSO routes and character sync
+- `electron/` — desktop shell
+- `deploy/` — desktop entry helper
