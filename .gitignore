@@ -24,7 +24,15 @@
 
 # misc
 .DS_Store
+
+# secrets & credentials (never commit)
 *.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+*credentials*.json
+**/secrets/
 
 # debug
 npm-debug.log*
@@ -32,8 +40,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files — keep .env.example as the template
 .env*
+!.env.example
 
 # vercel
 .vercel

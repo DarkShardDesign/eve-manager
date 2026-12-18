@@ -40,3 +40,9 @@ chmod +x deploy/install-desktop.sh
 - `app/api/` — SSO routes and character sync
 - `electron/` — desktop shell
 - `deploy/` — desktop entry helper
+
+## License
+
+Released under the [MIT License](LICENSE). Free to use, modify, and distribute.
+
+**Use at your own risk.** This project is unofficial fan software, not affiliated with or endorsed by CCP Games. You are responsible for compliance with EVE Online’s terms of service and for keeping your SSO credentials and local `data/` directory private.
